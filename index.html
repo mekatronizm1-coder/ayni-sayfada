@@ -3,20 +3,85 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kitabın Seninle</title>
+  <title>Kitabın Seninle: Kitap kulübü ve okuma takibi uygulaması</title>
+  <meta name="description" content="Aynı kitabı arkadaşlarınla uzaktan birlikte oku, kitap kulübüne katıl, okuma takibini tut. Spoiler kilidi, gelmediğin sayfadaki notları kapalı tutar." />
+  <link rel="canonical" href="https://mekatronizm1-coder.github.io/ayni-sayfada/" />
+  <link rel="icon" href="gorsel/simge.png" />
+  <link rel="apple-touch-icon" href="gorsel/simge.png" />
+  <meta name="apple-itunes-app" content="app-id=6840920077" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Kitabın Seninle: Birlikte Oku" />
+  <meta property="og:description" content="Aynı kitabı arkadaşlarınla uzaktan birlikte oku, kitap kulübüne katıl, okuma takibini tut. Spoiler kilidi, gelmediğin sayfadaki notları kapalı tutar." />
+  <meta property="og:url" content="https://mekatronizm1-coder.github.io/ayni-sayfada/" />
+  <meta property="og:image" content="https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/paylasim.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Kitabın Seninle", "alternateName": "Kitabın Seninle: Birlikte Oku", "description": "Aynı kitabı arkadaşlarınla uzaktan birlikte oku, kitap kulübüne katıl, okuma takibini tut. Spoiler kilidi, gelmediğin sayfadaki notları kapalı tutar.", "url": "https://mekatronizm1-coder.github.io/ayni-sayfada/", "image": "https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/simge.png", "operatingSystem": "iOS", "applicationCategory": "BooksApplication", "inLanguage": "tr", "installUrl": "https://apps.apple.com/tr/app/id6840920077", "sameAs": ["https://www.instagram.com/kitabinseninleapp/"]}</script>
   <style>
-    :root { --bg: #F6F7F9; --fg: #161A22; --accent: #3E5BDB; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0E1015; --fg: #EEF0F5; --accent: #8EA2FF; } }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
-    h1, a { color: var(--accent); }
+    :root { color-scheme: light dark; --bg: #F6F7F9; --card: #FFF; --fg: #161A22; --sub: #565D6B; --line: #E3E6EC; --accent: #3E5BDB; --on: #FFF; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0E1015; --card: #171A21; --fg: #EEF0F5; --sub: #A6ADBB; --line: #282D38; --accent: #8EA2FF; --on: #0E1015; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: Literata, Georgia, serif; line-height: 1.2; text-wrap: balance; margin: 0; }
+    header { padding: 56px 0 36px; max-width: 640px; }
+    .marka { display: flex; align-items: center; gap: 12px; font-weight: 600; margin-bottom: 28px; }
+    .marka img { width: 48px; height: 48px; border-radius: 11px; }
+    h1 { font-size: clamp(34px, 6vw, 52px); }
+    header p { color: var(--sub); font-size: 19px; margin: 18px 0 26px; }
+    a { color: var(--accent); }
+    .dugme { display: inline-block; background: var(--accent); color: var(--on); text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .ekranlar { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 18px; scroll-snap-type: x proximity; }
+    .ekranlar img { width: 230px; height: auto; flex: none; border-radius: 20px; scroll-snap-align: start; }
+    section { padding: 36px 0; }
+    h2 { font-size: 28px; margin-bottom: 20px; }
+    h3 { font-size: 20px; margin-bottom: 6px; }
+    .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px 32px; }
+    .ozellikler p, .sorular p { margin: 0; color: var(--sub); }
+    .sorular div { border-top: 1px solid var(--line); padding: 18px 0; max-width: 720px; }
+    footer { border-top: 1px solid var(--line); padding-top: 22px; padding-bottom: 40px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   </style>
 </head>
 <body>
 <main>
-  <h1>Kitabın Seninle</h1>
-  <p>Aynı kitabı arkadaşlarınla uzaktan birlikte oku. Kim hangi sayfada gör, notlarını ve alıntılarını paylaş. Spoiler kilidi, henüz gelmediğin sayfalardaki notları kapalı tutar.</p>
-  <p><a href="gizlilik.html">Gizlilik politikası</a> · <a href="gizlilik.html#hesap-silme">Hesap ve veri silme</a> · <a href="mailto:mekatronizm1@gmail.com">Bize yaz</a></p>
+  <header>
+    <div class="marka"><img src="gorsel/simge.png" width="48" height="48" alt="" />Kitabın Seninle</div>
+    <h1>Aynı kitabı uzaktan birlikte okuyun</h1>
+    <p>Kitap kulübün, okuma takibin ve okur arkadaşların tek uygulamada. Notların, arkadaşın o sayfaya gelene kadar kilitli kalır.</p>
+    <a class="dugme" href="https://apps.apple.com/tr/app/id6840920077">App Store’dan indir</a>
+  </header>
+  <div class="ekranlar" tabindex="0" role="group" aria-label="Uygulamadan ekran görüntüleri">
+      <img src="gorsel/1-odalar.jpg" width="540" height="1168" alt="Kitabın Seninle: Birlikte okuma odaları" />
+      <img src="gorsel/3-notlar.jpg" width="540" height="1168" alt="Kitabın Seninle: Spoiler kilitli sayfa notları" />
+      <img src="gorsel/2-kim-nerede.jpg" width="540" height="1168" alt="Kitabın Seninle: Kim hangi sayfada" loading="lazy" />
+      <img src="gorsel/5-kitap-kulubu.jpg" width="540" height="1168" alt="Kitabın Seninle: Kitap kulüpleri" loading="lazy" />
+      <img src="gorsel/6-kitapligim.jpg" width="540" height="1168" alt="Kitabın Seninle: Okuma takibi ve kitaplık" loading="lazy" />
+      <img src="gorsel/7-profil.jpg" width="540" height="1168" alt="Kitabın Seninle: Okur profili ve rozetler" loading="lazy" />
+  </div>
+  <section>
+    <h2>Neler yapabilirsin?</h2>
+    <div class="ozellikler">
+      <div><h3>Birlikte okuma odaları</h3><p>Bir oda kur, davet kodunu arkadaşlarına gönder. Herkes kendi hızında okur; kimin hangi sayfada olduğunu tek bakışta görürsün.</p></div>
+      <div><h3>Spoiler kilidi</h3><p>Arkadaşının 180. sayfaya yazdığı not, sen o sayfaya gelene kadar kilitli kalır. Önde giden kimse sonu ağzından kaçıramaz.</p></div>
+      <div><h3>Kitap kulüpleri</h3><p>Okuduğun kitabın herkese açık kitap kulübüne katıl, aynı kitabı okuyan başka okurlarla kullanıcı adınla konuş.</p></div>
+      <div><h3>Okuma takibi</h3><p>Kitap listeni ve okuma günlüğünü tut. Okuma süreni, günlük serini, yıllık hedefini ve kitabın bitmesine ne kadar kaldığını gör.</p></div>
+      <div><h3>Alıntılar ve notlar</h3><p>Aklına geleni kitabın o sayfasına bırak, sevdiğin alıntıyı akışta ya da hikâye kartı olarak paylaş.</p></div>
+      <div><h3>Okuma alışkanlığı</h3><p>Hatırlatıcı kur, rozetler topla, yılın sonunda kaç kitap ve kaç sayfa okuduğunu yıl özetinde gör.</p></div>
+    </div>
+  </section>
+  <section class="sorular">
+    <h2>Sık sorulanlar</h2>
+    <div><h3>Uzaktaki arkadaşımla aynı kitabı nasıl okurum?</h3><p>Uygulamada bir oda kurup davet kodunu gönderirsin. İkiniz de kaldığınız sayfayı girersiniz; notlarınız kitabın ilgili sayfasında durur.</p></div>
+    <div><h3>Baskılarımız farklıysa ne olur?</h3><p>Kitap kulüplerinde sayfalar baskılar arasında oranlanır, farklı baskı okuyanlar da aynı yerde buluşur.</p></div>
+    <div><h3>Tek başıma kullanabilir miyim?</h3><p>Evet. Kitaplığım bölümünde okuduklarını, listeni ve bitirdiklerini tek başına takip edebilirsin.</p></div>
+  </section>
 </main>
+<footer>
+  <a href="gizlilik.html">Gizlilik politikası</a>
+  <a href="gizlilik.html#hesap-silme">Hesap ve veri silme</a>
+  <a href="mailto:mekatronizm1@gmail.com">Bize yaz</a>
+  <a href="https://www.instagram.com/kitabinseninleapp/">Instagram</a>
+</footer>
 </body>
 </html>
