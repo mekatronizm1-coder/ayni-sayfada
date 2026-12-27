@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://mekatronizm1-coder.github.io/ayni-sayfada/" />
   <meta property="og:image" content="https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/paylasim.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Kitabın Seninle", "alternateName": "Kitabın Seninle: Birlikte Oku", "description": "Aynı kitabı arkadaşlarınla uzaktan birlikte oku, kitap kulübüne katıl, okuma takibini tut. Spoiler kilidi, gelmediğin sayfadaki notları kapalı tutar.", "url": "https://mekatronizm1-coder.github.io/ayni-sayfada/", "image": "https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/simge.png", "operatingSystem": "iOS", "applicationCategory": "BooksApplication", "inLanguage": "tr", "installUrl": "https://apps.apple.com/tr/app/id6840920077", "sameAs": ["https://www.instagram.com/kitabinseninleapp/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Kitabın Seninle", "alternateName": "Kitabın Seninle: Birlikte Oku", "description": "Aynı kitabı arkadaşlarınla uzaktan birlikte oku, kitap kulübüne katıl, okuma takibini tut. Spoiler kilidi, gelmediğin sayfadaki notları kapalı tutar.", "url": "https://mekatronizm1-coder.github.io/ayni-sayfada/", "image": "https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/simge.png", "operatingSystem": "iOS, Android", "applicationCategory": "BooksApplication", "inLanguage": "tr", "installUrl": ["https://apps.apple.com/tr/app/id6840920077", "https://play.google.com/store/apps/details?id=com.aynisayfada.app"], "sameAs": ["https://www.instagram.com/kitabinseninleapp/"]}</script>
   <style>
     :root { color-scheme: light dark; --bg: #F6F7F9; --card: #FFF; --fg: #161A22; --sub: #565D6B; --line: #E3E6EC; --accent: #3E5BDB; --on: #FFF; }
     @media (prefers-color-scheme: dark) { :root { --bg: #0E1015; --card: #171A21; --fg: #EEF0F5; --sub: #A6ADBB; --line: #282D38; --accent: #8EA2FF; --on: #0E1015; } }
@@ -31,6 +31,7 @@
     header p { color: var(--sub); font-size: 19px; margin: 18px 0 26px; }
     a { color: var(--accent); }
     .dugme { display: inline-block; background: var(--accent); color: var(--on); text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; }
+    .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .ekranlar { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 18px; scroll-snap-type: x proximity; }
     .ekranlar img { width: 230px; height: auto; flex: none; border-radius: 20px; scroll-snap-align: start; }
@@ -49,7 +50,10 @@
     <div class="marka"><img src="gorsel/simge.png" width="48" height="48" alt="" />Kitabın Seninle</div>
     <h1>Aynı kitabı uzaktan birlikte okuyun</h1>
     <p>Kitap kulübün, okuma takibin ve okur arkadaşların tek uygulamada. Notların, arkadaşın o sayfaya gelene kadar kilitli kalır.</p>
-    <a class="dugme" href="https://apps.apple.com/tr/app/id6840920077">App Store’dan indir</a>
+    <div class="dugmeler">
+      <a class="dugme" href="https://apps.apple.com/tr/app/id6840920077">App Store’dan indir</a>
+      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.aynisayfada.app">Google Play’den indir</a>
+    </div>
   </header>
   <div class="ekranlar" tabindex="0" role="group" aria-label="Uygulamadan ekran görüntüleri">
       <img src="gorsel/1-odalar.jpg" width="540" height="1168" alt="Kitabın Seninle: Birlikte okuma odaları" />
