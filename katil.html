@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birlikte okumaya davetlisin · Kitabın Seninle</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Arkadaşın seni aynı kitabı birlikte okumaya çağırıyor." />
+  <link rel="icon" href="gorsel/simge.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Birlikte okuyalım mı?" />
+  <meta property="og:description" content="Arkadaşın seni Kitabın Seninle'de aynı kitabı birlikte okumaya çağırıyor." />
+  <meta property="og:image" content="https://mekatronizm1-coder.github.io/ayni-sayfada/gorsel/paylasim.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { color-scheme: light dark; --bg: #F6F7F9; --card: #FFF; --fg: #161A22; --sub: #565D6B; --line: #E3E6EC; --accent: #3E5BDB; --on: #FFF; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0E1015; --card: #171A21; --fg: #EEF0F5; --sub: #A6ADBB; --line: #282D38; --accent: #8EA2FF; --on: #0E1015; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 20px; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: 100%; max-width: 400px; text-align: center; }
+    img { width: 72px; height: 72px; border-radius: 17px; }
+    h1 { font: 700 30px/1.2 Literata, Georgia, serif; margin: 20px 0 8px; text-wrap: balance; }
+    p { margin: 0; color: var(--sub); }
+    .kod { margin: 24px 0 14px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+    .kod b { display: block; color: var(--fg); font: 700 32px/1.3 Literata, Georgia, serif; letter-spacing: 7px; margin-right: -7px; user-select: all; }
+    .kod span { font-size: 14px; color: var(--sub); }
+    .dugme { display: block; width: 100%; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--accent); font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.3; text-decoration: none; margin-top: 10px; cursor: pointer; }
+    .ana { background: var(--accent); border-color: var(--accent); color: var(--on); }
+    .ayrac { margin: 26px 0 4px; font-size: 15px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <img src="gorsel/simge.png" alt="" />
+  <h1>Birlikte okumaya davetlisin</h1>
+  <p>Arkadaşınla aynı kitabı okuyun, notlarınız o sayfaya gelince açılsın.</p>
+  <div id="davet" hidden>
+    <div class="kod"><span>Oda kodun</span><b id="kod"></b></div>
+    <a class="dugme ana" id="ac" href="#">Uygulamada aç</a>
+    <button class="dugme" id="kopyala" type="button">Kodu kopyala</button>
+  </div>
+  <p class="ayrac">Uygulama yüklü değilse önce indir, sonra bu bağlantıya yeniden dokun.</p>
+  <a class="dugme" id="ios" href="https://apps.apple.com/tr/app/id6840920077">App Store’dan indir</a>
+  <a class="dugme" id="android" href="https://play.google.com/store/apps/details?id=com.aynisayfada.app">Google Play’den indir</a>
+</main>
+<script>
+  // Kod adresin # bölümünde gelir: sunucuya gönderilmez.
+  var m = /kod=([A-Za-z0-9]{6})(?![A-Za-z0-9])/.exec(location.hash);
+  if (m) {
+    var kod = m[1].toUpperCase();
+    document.getElementById('kod').textContent = kod;
+    document.getElementById('ac').href = 'kitabinseninle://katil?kod=' + kod;
+    document.getElementById('davet').hidden = false;
+    var k = document.getElementById('kopyala');
+    k.onclick = function () {
+      navigator.clipboard.writeText(kod).then(function () { k.textContent = 'Kopyalandı'; }, function () { k.textContent = 'Kodu basılı tutup kopyala'; });
+    };
+  }
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) document.getElementById('ios').hidden = true;
+  else if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('android').hidden = true;
+</script>
+</body>
+</html>
